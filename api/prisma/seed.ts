@@ -96,7 +96,23 @@ async function main(): Promise<void> {
     });
   }
 
-  console.log(`Seeded ${GENRES.length} genres, ${BOOKS.length} books, 2 users, and 1 review.`);
+  const SPACES = [
+    { name: 'Study Room A', capacity: 4, description: 'Quiet 4-person study room with whiteboard.' },
+    { name: 'Study Room B', capacity: 6, description: 'Collaborative 6-person group study room.' },
+    { name: 'Reading Pod 1', capacity: 1, description: 'Individual silent reading pod.' },
+  ];
+
+  for (const space of SPACES) {
+    await prisma.space.upsert({
+      where: { name: space.name },
+      update: { capacity: space.capacity, description: space.description },
+      create: space,
+    });
+  }
+
+  console.log(
+    `Seeded ${GENRES.length} genres, ${BOOKS.length} books, 2 users, 1 review, and ${SPACES.length} spaces.`,
+  );
 }
 
 main()
